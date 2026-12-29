@@ -1,0 +1,111 @@
+-- FLEXMORENO HUB
+-- Created by Moreno
+-- Roblox Studio UI
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "FlexMorenoHub"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 450, 0, 350)
+main.Position = UDim2.new(0.5, -225, 0.5, -175)
+main.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+main.BorderSizePixel = 0
+main.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = main
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 45)
+title.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
+title.Text = "👑 FLEXMORENO HUB"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.Parent = main
+
+-- Sidebar
+local sidebar = Instance.new("Frame")
+sidebar.Position = UDim2.new(0, 10, 0, 55)
+sidebar.Size = UDim2.new(0, 130, 1, -65)
+sidebar.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+sidebar.Parent = main
+
+local sideLayout = Instance.new("UIListLayout")
+sideLayout.Padding = UDim.new(0, 5)
+sideLayout.Parent = sidebar
+
+-- Content
+local content = Instance.new("Frame")
+content.Position = UDim2.new(0, 150, 0, 55)
+content.Size = UDim2.new(1, -160, 1, -65)
+content.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+content.Parent = main
+
+local contentLayout = Instance.new("UIListLayout")
+contentLayout.Padding = UDim.new(0, 8)
+contentLayout.Parent = content
+
+local function createButton(parent, text)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, -10, 0, 35)
+    button.BackgroundColor3 = Color3.fromRGB(120, 0, 0)
+    button.Text = text
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 14
+    button.Parent = parent
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 6)
+    corner.Parent = button
+
+    return button
+end
+
+local tabs = {
+    "Main",
+    "ESP",
+    "Shedletsky",
+    "Guest 1337",
+    "Killer",
+    "Settings"
+}
+
+for _, tabName in ipairs(tabs) do
+    local tab = createButton(sidebar, tabName)
+
+    tab.MouseButton1Click:Connect(function()
+        print("Selected tab:", tabName)
+    end)
+end
+
+-- Demo toggle buttons
+local function createToggle(text)
+    local enabled = false
+    local button = createButton(content, text .. ": OFF")
+
+    button.MouseButton1Click:Connect(function()
+        enabled = not enabled
+        button.Text = text .. (enabled and ": ON" or ": OFF")
+        button.BackgroundColor3 = enabled
+            and Color3.fromRGB(200, 0, 0)
+            or Color3.fromRGB(120, 0, 0)
+    end)
+end
+
+createToggle("Auto Slash")
+createToggle("OP Teleport")
+createToggle("Auto Block")
+createToggle("Auto Punch")
+createToggle("Hitbox")
+createToggle("Aimbot")
+
+print("FlexMoreno Hub Loaded!")
